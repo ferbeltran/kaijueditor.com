@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Download Kaiju</title>
-<meta name="description" content="Download Kaiju for Mac: PCG editor for KORG KRONOS and Nautilus. 3-day free trial.">
+<meta name="description" content="Download Kaiju for Mac or Windows: PCG editor for KORG KRONOS and Nautilus. 3-day free trial.">
 <link rel="icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-<!-- Always the latest Kaiju: the DMG of the newest release of ferbeltran/kaiju-updates (Scripts/release.sh).
-     Without JavaScript the meta refresh starts it. -->
-<noscript><meta http-equiv="refresh" content="1; url=https://github.com/ferbeltran/kaiju-updates/releases/latest/download/Kaiju.dmg"></noscript>
+<!-- Always the latest Kaiju, for the computer that asks: the Mac's DMG from the newest release of
+     ferbeltran/kaiju-updates (Scripts/release.sh), Windows' installer from its appcast-windows.xml
+     (Windows/Scripts/release.ps1). Without JavaScript the links below still work for the Mac. -->
 <style>
 :root {
   /* Same tokens as the landing (index.html). */
@@ -78,6 +78,23 @@ footer a:hover { color: var(--ink); }
 /* ?bought (the link in the Gumroad receipt): no "Buy", and step 3 is activating. */
 html:not(.bought) .if-bought, html.bought .if-trial { display: none !important; }
 
+/* Which download: set by the script (html.os-mac / os-win / os-other). */
+html:not(.os-mac) .if-mac, html:not(.os-win) .if-win, html:not(.os-other) .if-other { display: none !important; }
+html.os-other .progress, html.os-other .if-known { display: none; }
+html:not(.missing) .if-missing { display: none; }
+/* Nothing chosen: the computers come first, before Buy. */
+html.os-other .card { display: flex; flex-direction: column; align-items: center; }
+html.os-other .others { order: 1; margin-top: 24px; padding-top: 0; border-top: 0; }
+html.os-other .btns, html.os-other .note { order: 2; }
+.others { margin: 30px auto 0; padding-top: 22px; border-top: 1px solid var(--hairline); max-width: 520px; }
+.others p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; }
+.others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.others a { display: inline-flex; flex-direction: column; align-items: center; min-width: 150px; padding: 10px 14px; border: 1px solid var(--hairline); border-radius: 12px; text-decoration: none; background: color-mix(in oklab, var(--surface) 70%, transparent); }
+.others a small { color: var(--ink-soft); font-size: 12px; }
+.others a[aria-current="true"] { border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+@media (hover: hover) and (pointer: fine) { .others a:hover { border-color: rgba(237, 242, 237, 0.4); } }
+.others .unavailable { opacity: 0.45; pointer-events: none; }
+
 @media (max-width: 620px) {
   .steps { grid-template-columns: 1fr; }
   .mascot { width: 108px; }
@@ -96,14 +113,30 @@ html:not(.bought) .if-bought, html.bought .if-trial { display: none !important; 
 <main>
   <div class="card">
     <img class="mascot" src="../img/Mascot.png" width="512" height="512" alt="">
-    <h1><span lang="en">Your download for Mac is starting</span><span lang="es">Tu descarga para Mac está empezando</span></h1>
-    <p class="lead">
+    <h1>
+      <span class="if-mac"><span lang="en">Your download for Mac is starting</span><span lang="es">Tu descarga para Mac está empezando</span></span>
+      <span class="if-win"><span lang="en">Your download for Windows is starting</span><span lang="es">Tu descarga para Windows está empezando</span></span>
+      <span class="if-other"><span lang="en">Download Kaiju</span><span lang="es">Descarga Kaiju</span></span>
+    </h1>
+    <p class="lead if-mac">
       <span lang="en"><span class="ver">Kaiju</span> for Mac, the latest version. If it doesn't start in a few seconds, <a class="dl" href="https://github.com/ferbeltran/kaiju-updates/releases/latest/download/Kaiju.dmg">download it here</a>.</span>
       <span lang="es"><span class="ver">Kaiju</span> para Mac, la versión más reciente. Si no empieza en unos segundos, <a class="dl" href="https://github.com/ferbeltran/kaiju-updates/releases/latest/download/Kaiju.dmg">descárgala aquí</a>.</span>
     </p>
+    <p class="lead if-win">
+      <span lang="en"><span class="ver">Kaiju</span> for Windows (<span class="arch">x64</span>), the latest version. If it doesn't start in a few seconds, <a class="dl" href="#">download it here</a>.</span>
+      <span lang="es"><span class="ver">Kaiju</span> para Windows (<span class="arch">x64</span>), la versión más reciente. Si no empieza en unos segundos, <a class="dl" href="#">descárgala aquí</a>.</span>
+    </p>
+    <p class="lead if-other">
+      <span lang="en">Kaiju runs on Mac and Windows. Choose your computer:</span>
+      <span lang="es">Kaiju funciona en Mac y en Windows. Elige tu computadora:</span>
+    </p>
+    <p class="lead if-missing">
+      <span lang="en">The Windows installer couldn't be found just now. Try again in a moment, or write to <a class="mail-inline" href="/">support</a>.</span>
+      <span lang="es">No se pudo encontrar el instalador de Windows en este momento. Intenta de nuevo en un rato, o escribe a <a class="mail-inline" href="/">soporte</a>.</span>
+    </p>
     <div class="progress" aria-hidden="true"><i></i></div>
 
-    <ol class="steps">
+    <ol class="steps if-mac">
       <li><b lang="en">Open <span class="file">Kaiju.dmg</span></b><b lang="es">Abre <span class="file">Kaiju.dmg</span></b>
         <span lang="en">It's in your Downloads folder.</span><span lang="es">Está en tu carpeta Descargas.</span></li>
       <li><b lang="en">Drag Kaiju to Applications</b><b lang="es">Arrastra Kaiju a Aplicaciones</b>
@@ -114,13 +147,34 @@ html:not(.bought) .if-bought, html.bought .if-trial { display: none !important; 
         <span lang="en">Open Kaiju, choose Kaiju › Activate Kaiju… and paste the licence key from your Gumroad receipt.</span><span lang="es">Abre Kaiju, elige Kaiju › Activar Kaiju… y pega la clave de licencia de tu recibo de Gumroad.</span></li>
     </ol>
 
+    <ol class="steps if-win">
+      <li><b lang="en">Open <span class="file">Kaiju-Setup.exe</span></b><b lang="es">Abre <span class="file">Kaiju-Setup.exe</span></b>
+        <span lang="en">It's in your Downloads folder.</span><span lang="es">Está en tu carpeta Descargas.</span></li>
+      <li><b lang="en">Install it</b><b lang="es">Instálala</b>
+        <span lang="en">If Windows says it protected your PC, click More info › Run anyway. It only asks the first time.</span><span lang="es">Si Windows dice que protegió tu PC, haz clic en Más información › Ejecutar de todas formas. Solo lo pregunta la primera vez.</span></li>
+      <li class="if-trial"><b lang="en">Open Kaiju</b><b lang="es">Abre Kaiju</b>
+        <span lang="en">3-day free trial with everything working, saving too.</span><span lang="es">Prueba gratis de 3 días con todo funcionando, también guardar.</span></li>
+      <li class="if-bought"><b lang="en">Activate it</b><b lang="es">Actívala</b>
+        <span lang="en">Open Kaiju, go to Settings › Activate Kaiju… and paste the licence key from your Gumroad receipt.</span><span lang="es">Abre Kaiju, ve a Ajustes › Activar Kaiju… y pega la clave de licencia de tu recibo de Gumroad.</span></li>
+    </ol>
+
     <div class="btns">
       <a class="btn btn--primary if-trial" href="/buy"><span lang="en">Buy licence</span><span lang="es">Comprar licencia</span> <small>$49</small></a>
       <a class="btn btn--ghost" href="/"><span lang="en">Back to kaijueditor.com</span><span lang="es">Volver a kaijueditor.com</span></a>
     </div>
+
+    <div class="others">
+      <p class="if-known"><span lang="en">Another computer?</span><span lang="es">¿Otra computadora?</span></p>
+      <ul>
+        <li><a data-os="mac" href="?os=mac"><span>Mac</span><small lang="en">Apple silicon and Intel</small><small lang="es">Apple silicon e Intel</small></a></li>
+        <li><a data-os="win" href="?os=win"><span>Windows</span><small lang="en">Intel and AMD (x64)</small><small lang="es">Intel y AMD (x64)</small></a></li>
+        <li><a data-os="winarm" href="?os=winarm"><span lang="en">Windows on ARM</span><span lang="es">Windows en ARM</span><small>Surface, Snapdragon (ARM64)</small></a></li>
+      </ul>
+    </div>
+
     <p class="note">
-      <span lang="en">macOS 15 or later · Apple silicon and Intel · Kaiju updates itself</span>
-      <span lang="es">macOS 15 o posterior · Apple silicon e Intel · Kaiju se actualiza sola</span>
+      <span lang="en">macOS 14 or later · Windows 10 and 11 · One licence for Mac and PC, up to 3 devices · Kaiju updates itself</span>
+      <span lang="es">macOS 14 o posterior · Windows 10 y 11 · Una licencia para Mac y PC, hasta 3 equipos · Kaiju se actualiza sola</span>
     </p>
   </div>
 </main>
@@ -131,10 +185,12 @@ html:not(.bought) .if-bought, html.bought .if-trial { display: none !important; 
 </footer>
 
 <script>
-if (new URLSearchParams(location.search).has("bought")) document.documentElement.classList.add("bought");
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+if (params.has("bought")) root.classList.add("bought");
 // Language as on the landing (same key, so the choice carries over).
 function setLang(l) {
-  document.documentElement.lang = l;
+  root.lang = l;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   try { localStorage.setItem("kaiju-lang", l); } catch (e) {}
 }
@@ -148,31 +204,92 @@ const MAIL = ["support", "kaijueditor.com"].join("@");
 const mail = document.querySelector(".mail");
 mail.href = "mailto:" + MAIL;
 mail.querySelector("span").textContent = MAIL;
+document.querySelectorAll(".mail-inline").forEach(a => (a.href = "mailto:" + MAIL));
 
-// Start the download; the page stays (a file download doesn't leave it). The newest release's DMG with the
-// version in its name ("Kaiju-1.0.0.dmg", asked to GitHub); if GitHub doesn't answer quickly, the fixed Kaiju.dmg.
-let dmg = "https://github.com/ferbeltran/kaiju-updates/releases/latest/download/Kaiju.dmg";
+// Where each Kaiju comes from. The Mac: the newest GitHub release's DMG with the version in its name
+// ("Kaiju-1.1.0.dmg"), or the fixed Kaiju.dmg if GitHub doesn't answer. Windows: the newest item of the Windows
+// appcast for that architecture (release.ps1 puts it first), its installer next to it on GitHub Pages.
+const MAC_DMG = "https://github.com/ferbeltran/kaiju-updates/releases/latest/download/Kaiju.dmg";
+const MAC_RELEASE = "https://api.github.com/repos/ferbeltran/kaiju-updates/releases/latest";
+const WIN_APPCAST = "https://ferbeltran.github.io/kaiju-updates/appcast-windows.xml";
+
+// Which one: ?os=mac|win|winarm (the links below, the landing's buttons), else this computer. An iPad asks for the
+// Mac's page, so a touch screen that says "Macintosh" is not a Mac. Windows on ARM is only told apart by Chrome and
+// Edge (userAgentData); other browsers get x64, which Windows 11 on ARM also runs.
+async function detect() {
+  const asked = params.get("os");
+  if (asked === "mac" || asked === "win" || asked === "winarm") return asked;
+  const ua = navigator.userAgent;
+  if (/Windows/.test(ua)) {
+    try {
+      const h = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
+      if (h.architecture === "arm") return "winarm";
+    } catch (e) {}
+    return "win";
+  }
+  if (/Macintosh/.test(ua) && navigator.maxTouchPoints < 2) return "mac";
+  return null;
+}
+
 let started = false;
-function start() {
+function start(url) {
   if (started) return;
   started = true;
-  document.querySelectorAll("a.dl").forEach(a => (a.href = dmg));
-  location.href = dmg;
+  document.querySelectorAll("a.dl").forEach(a => (a.href = url));
+  location.href = url;
   document.body.classList.add("started");
 }
-fetch("https://api.github.com/repos/ferbeltran/kaiju-updates/releases/latest")
-  .then(r => r.json())
-  .then(rel => {
-    const asset = (rel.assets || []).find(a => /^Kaiju-.+\.dmg$/.test(a.name));
-    if (!asset || started) return;
-    dmg = asset.browser_download_url;
-    const version = (rel.name || "").replace(/^Kaiju\s*/, "") || asset.name.slice(6, -4);
-    document.querySelectorAll(".ver").forEach(e => (e.textContent = "Kaiju " + version));
-    document.querySelectorAll(".file").forEach(e => (e.textContent = asset.name));
-    start();
-  })
-  .catch(() => {});
-setTimeout(start, 2500);
+function showVersion(version, file) {
+  if (version) document.querySelectorAll(".ver").forEach(e => (e.textContent = "Kaiju " + version));
+  if (file) document.querySelectorAll(".file").forEach(e => (e.textContent = file));
+}
+
+function startMac() {
+  let dmg = MAC_DMG;
+  fetch(MAC_RELEASE)
+    .then(r => r.json())
+    .then(rel => {
+      const asset = (rel.assets || []).find(a => /^Kaiju-.+\.dmg$/.test(a.name));
+      if (!asset || started) return;
+      dmg = asset.browser_download_url;
+      showVersion((rel.name || "").replace(/^Kaiju\s*/, "") || asset.name.slice(6, -4), asset.name);
+      start(dmg);
+    })
+    .catch(() => {});
+  setTimeout(() => start(dmg), 2500);
+}
+
+// The Windows appcast's newest installer for `arch` ("x64" or "arm64"): {url, version, file}.
+async function windowsInstaller(arch) {
+  const xml = new DOMParser().parseFromString(await (await fetch(WIN_APPCAST, { cache: "no-cache" })).text(), "application/xml");
+  for (const item of xml.querySelectorAll("item")) {
+    const enc = [...item.getElementsByTagName("enclosure")].find(e => e.getAttribute("sparkle:os") === "windows-" + arch);
+    if (!enc) continue;
+    const url = enc.getAttribute("url");
+    const short = [...item.children].find(c => c.localName === "shortVersionString");
+    return { url, version: short ? short.textContent.trim() : null, file: url.split("/").pop() };
+  }
+  throw new Error("no installer for " + arch);
+}
+
+function startWindows(arch) {
+  document.querySelectorAll(".arch").forEach(e => (e.textContent = arch === "arm64" ? "ARM64" : "x64"));
+  windowsInstaller(arch)
+    .then(i => { showVersion(i.version, i.file); start(i.url); })
+    .catch(() => {
+      // No installer to give (GitHub didn't answer): say so instead of starting nothing.
+      root.classList.remove("os-win");
+      root.classList.add("os-other", "missing");
+    });
+}
+
+detect().then(os => {
+  const current = document.querySelector(`.others a[data-os="${os}"]`);
+  if (current) current.setAttribute("aria-current", "true");
+  if (os === "mac") { root.classList.add("os-mac"); startMac(); }
+  else if (os === "win" || os === "winarm") { root.classList.add("os-win"); startWindows(os === "winarm" ? "arm64" : "x64"); }
+  else root.classList.add("os-other");
+});
 </script>
 </body>
 </html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaiju · PCG Editor for KORG KRONOS and Nautilus</title>
-<meta name="description" content="Kaiju is a Mac app to import, organize and edit KORG KRONOS and Nautilus PCG files: sounds from any library, banks, set lists, Global and samples. Kaiju Live brings your set lists and the KRONOS panel to the iPad.">
+<meta name="description" content="Kaiju is an app for Mac and Windows to import, organize and edit KORG KRONOS and Nautilus PCG files: sounds from any library, banks, set lists, songs, Global and samples. Kaiju Live brings your set lists and the KRONOS panel to the iPad.">
 <meta property="og:title" content="Kaiju · PCG Editor for KORG KRONOS and Nautilus">
-<meta property="og:description" content="Import sounds from any PCG with everything they need, organize banks, edit set lists. For Mac. Kaiju Live for iPad coming soon.">
+<meta property="og:description" content="Import sounds from any PCG with everything they need, organize banks, edit set lists. For Mac and Windows. Kaiju Live for iPad coming soon.">
 <meta property="og:image" content="img/kaiju-1.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,6 +107,11 @@ p { text-wrap: pretty; }
 .hero h1 em { font-style: normal; color: var(--sc-accent); }
 .hero .lead { margin: var(--sc-5) 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 30rem; }
 .note { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.platforms a { color: var(--sc-accent); text-decoration: none; font-weight: 600; }
+.platforms a:hover { text-decoration: underline; }
+.new11 .ledger { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .new11 .ledger { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .new11 .ledger { grid-template-columns: 1fr; } }
 @media (max-width: 1100px) { .hero__mascot { right: 3vw; width: min(60vh, 40vw); } .hero__copy > div { max-width: 30rem; } }
 @media (max-width: 760px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; padding-bottom: 0; }
@@ -268,14 +273,14 @@ p { text-wrap: pretty; }
       <div>
         <h1 lang="en">Your KRONOS sounds, <em>organized</em>.</h1>
         <h1 lang="es">Los sonidos de tu KRONOS, <em>en orden</em>.</h1>
-        <p class="lead" lang="en">A Mac app for KRONOS and Nautilus PCG files: bring in sounds from any library, tidy your banks, build your set lists.</p>
-        <p class="lead" lang="es">Una app para Mac para los PCG de KRONOS y Nautilus: trae sonidos de cualquier librería, ordena tus bancos, arma tus set lists.</p>
+        <p class="lead" lang="en">An app for Mac and Windows for KRONOS and Nautilus PCG files: bring in sounds from any library, tidy your banks, build your set lists.</p>
+        <p class="lead" lang="es">Una app para Mac y Windows para los PCG de KRONOS y Nautilus: trae sonidos de cualquier librería, ordena tus bancos, arma tus set lists.</p>
         <div class="btns">
-          <a class="btn btn--primary js-download" href="#"><span lang="en">Download free trial for Mac</span><span lang="es">Descarga la prueba gratis para Mac</span></a>
+          <a class="btn btn--primary js-download" href="#"><span lang="en">Download free trial<span class="js-for"> for Mac</span></span><span lang="es">Descarga la prueba gratis<span class="js-for-es"> para Mac</span></span></a>
           <a class="btn btn--ghost" href="#disk"><span lang="en">Buy license</span><span lang="es">Comprar licencia</span> <small>$49</small></a>
         </div>
-        <p class="note" lang="en">3-day trial with everything working · macOS 15 or later · Apple silicon and Intel</p>
-        <p class="note" lang="es">Prueba de 3 días con todo funcionando · macOS 15 o posterior · Apple silicon e Intel</p>
+        <p class="note" lang="en">3-day trial with everything working · macOS 14 or later · Windows 10 and 11, x64 and ARM64</p>
+        <p class="note" lang="es">Prueba de 3 días con todo funcionando · macOS 14 o posterior · Windows 10 y 11, x64 y ARM64</p>
       </div>
     </div>
   </section>
@@ -351,13 +356,13 @@ p { text-wrap: pretty; }
     </div>
   </section>
 
-  <!-- 5 · Anticipation: set lists travel from the Mac to the stage -->
+  <!-- 5 · Anticipation: set lists travel from the computer to the stage -->
   <section id="setlist" data-mode="setlist" data-sc-act="pan" data-sc-span="2.6" data-sc-drift="#0b0f0e">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
         <div class="rail__lead">
-          <h2 lang="en">Set lists, from the Mac to the stage.</h2>
-          <h2 lang="es">Set lists, del Mac al escenario.</h2>
+          <h2 lang="en">Set lists, from your computer to the stage.</h2>
+          <h2 lang="es">Set lists, de tu computadora al escenario.</h2>
           <p lang="en">Plan them in Kaiju, play them on the KRONOS. Soon, run them from an iPad.</p>
           <p lang="es">Planéalos en Kaiju y tócalos en el KRONOS. Pronto, también desde un iPad.</p>
         </div>
@@ -450,13 +455,41 @@ p { text-wrap: pretty; }
           <dd lang="en">Your original file is never touched until you save. Saving over a file keeps a backup, and every change is one Undo.</dd>
           <dd lang="es">Tu archivo original no se toca hasta que guardas. Guardar encima deja un respaldo, y cada cambio es un Deshacer.</dd></div>
         <div><dt lang="en">Works with</dt><dt lang="es">Funciona con</dt>
-          <dd lang="en">KRONOS, KRONOS X, KRONOS 2, KRONOS 3 and Nautilus .PCG files. macOS 15 or later, Apple silicon and Intel.</dd>
-          <dd lang="es">Archivos .PCG de KRONOS, KRONOS X, KRONOS 2, KRONOS 3 y Nautilus. macOS 15 o posterior, Apple silicon e Intel.</dd></div>
+          <dd lang="en">KRONOS, KRONOS X, KRONOS 2, KRONOS 3 and Nautilus .PCG files. macOS 14 or later, Apple silicon and Intel. Windows 10 and 11, Intel/AMD (x64) and ARM (ARM64).</dd>
+          <dd lang="es">Archivos .PCG de KRONOS, KRONOS X, KRONOS 2, KRONOS 3 y Nautilus. macOS 14 o posterior, Apple silicon e Intel. Windows 10 y 11, Intel/AMD (x64) y ARM (ARM64).</dd></div>
       </dl>
       </div>
       <figure class="display" data-sc-reveal="left" data-sc-reveal-at="0.1 0.42">
         <img src="img/global.jpg" width="1800" height="1128" alt="Kaiju's Global tab: basic setup, KARMA and system preferences on the left; foot switch, pedal and MIDI CC assignments on the right.">
       </figure>
+    </div>
+  </section>
+
+  <!-- New in 1.1: Windows, songs, the Combi window -->
+  <section id="new" class="sc-section new11" data-sc-drift="#0c110f">
+    <div class="sc-wrap" data-sc-in data-sc-stagger="60">
+      <h2 lang="en">New in Kaiju 1.1.</h2>
+      <h2 lang="es">Nuevo en Kaiju 1.1.</h2>
+      <dl class="ledger">
+        <div><dt lang="en">Kaiju for Windows</dt><dt lang="es">Kaiju para Windows</dt>
+          <dd lang="en">The same Kaiju on a PC, with the same files, byte for byte. Intel/AMD and ARM (Surface, Snapdragon). One licence covers your Macs and PCs.</dd>
+          <dd lang="es">El mismo Kaiju en una PC, con los mismos archivos, byte por byte. Intel/AMD y ARM (Surface, Snapdragon). Una licencia cubre tus Mac y tus PC.</dd></div>
+        <div><dt lang="en">Songs</dt><dt lang="es">Canciones</dt>
+          <dd lang="en">The songs of the .SNG saved with your PCG: edit notes and controllers in a piano roll, and play them on your computer. When your programs move, the songs follow.</dd>
+          <dd lang="es">Las canciones del .SNG guardado con tu PCG: edita notas y controladores en un piano roll y tócalas en tu computadora. Cuando tus programas se mueven, las canciones los siguen.</dd></div>
+        <div><dt lang="en">The Combi window</dt><dt lang="es">La ventana de Combi</dt>
+          <dd lang="en">Laid out like the KRONOS: mixer, EQ, MIDI, key zones, scenes and Audio In. Drag tracks to copy and reorder them.</dd>
+          <dd lang="es">Como en el KRONOS: mixer, EQ, MIDI, key zones, escenas y Audio In. Arrastra los tracks para copiarlos y reordenarlos.</dd></div>
+        <div><dt lang="en">Used by</dt><dt lang="es">Usado por</dt>
+          <dd lang="en">For each program, the combis, set list slots and programs that play it. One click takes you there.</dd>
+          <dd lang="es">Para cada programa, las combis, slots de set list y programas que lo usan. Un clic te lleva ahí.</dd></div>
+        <div><dt lang="en">Set lists with songs</dt><dt lang="es">Set lists con canciones</dt>
+          <dd lang="en">Slots that play a song, songs found in every set list, and songs imported from a library with their sounds.</dd>
+          <dd lang="es">Slots que tocan una canción, canciones encontradas en todos los set lists, y canciones importadas de una librería con sus sonidos.</dd></div>
+        <div><dt lang="en">Lighter on older Macs</dt><dt lang="es">Más ligero en Macs anteriores</dt>
+          <dd lang="en">Runs on macOS 14 Sonoma, and scrolls and clicks quicker in big PCGs.</dd>
+          <dd lang="es">Funciona en macOS 14 Sonoma, y se desplaza y responde más rápido en PCG grandes.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -472,13 +505,14 @@ p { text-wrap: pretty; }
             <p class="amount">3 <small lang="en">days</small><small lang="es">días</small></p>
             <p lang="en">Every feature, saving included. No account, no card. After the trial your PCGs still open; activate to keep editing.</p>
             <p lang="es">Todas las funciones, guardar incluido. Sin cuenta ni tarjeta. Después de la prueba tus PCG siguen abriendo; activa para seguir editando.</p>
-            <div class="btns"><a class="btn btn--ghost js-download" href="#"><span lang="en">Download free trial for Mac</span><span lang="es">Descarga la prueba gratis para Mac</span></a></div>
+            <div class="btns"><a class="btn btn--ghost js-download" href="#"><span lang="en">Download free trial<span class="js-for"> for Mac</span></span><span lang="es">Descarga la prueba gratis<span class="js-for-es"> para Mac</span></span></a></div>
+            <p class="note platforms"><span lang="en">Also for</span><span lang="es">También para</span> <a href="/download/?os=mac">Mac</a> · <a href="/download/?os=win">Windows</a> · <a href="/download/?os=winarm"><span lang="en">Windows on ARM</span><span lang="es">Windows en ARM</span></a></p>
           </div>
           <div class="plan">
             <h3 lang="en">Kaiju license</h3><h3 lang="es">Licencia de Kaiju</h3>
             <p class="amount">$49 <small>USD</small></p>
-            <p lang="en">One payment, no subscription. Up to 3 devices: Mac, and iPad when Kaiju Live comes out. Free updates for Kaiju 1.x.</p>
-            <p lang="es">Un solo pago, sin suscripción. Hasta 3 dispositivos: Mac, y iPad cuando salga Kaiju Live. Actualizaciones gratis de Kaiju 1.x.</p>
+            <p lang="en">One payment, no subscription. Up to 3 devices, Macs and PCs alike, and iPad when Kaiju Live comes out. Free updates for Kaiju 1.x.</p>
+            <p lang="es">Un solo pago, sin suscripción. Hasta 3 dispositivos, Mac o PC, y iPad cuando salga Kaiju Live. Actualizaciones gratis de Kaiju 1.x.</p>
             <div class="btns"><a class="btn btn--primary js-gumroad" href="#"><span lang="en">Buy license</span><span lang="es">Comprar licencia</span></a></div>
             <p class="note" lang="en">Secure checkout by Gumroad. Your license key arrives by email.</p>
             <p class="note" lang="es">Pago seguro con Gumroad. Tu clave de licencia te llega por correo.</p>
@@ -517,7 +551,7 @@ p { text-wrap: pretty; }
 // Links in one place.
 const LINKS = {
   gumroad: "https://kaijueditor.com/buy",   // Cloudflare redirect rule → the Gumroad product (kaijueditor.com/buy/CODE applies a code)
-  // Always the latest Kaiju (download/index.html sends to the newest DMG).
+  // Always the latest Kaiju (download/index.html picks the Mac DMG or the Windows installer for this computer).
   download: "/download/",
 };
 // The address is put together here, so it isn't in the page for spam robots to read.
@@ -609,6 +643,11 @@ function setLang(l) {
 }
 document.querySelectorAll(".js-gumroad").forEach((a) => (a.href = LINKS.gumroad));
 document.querySelectorAll(".js-download").forEach((a) => (a.href = LINKS.download));
+// The download buttons name this computer (the download page picks the file the same way); a phone or a tablet
+// gets no name, and the page lets it choose.
+const OS = /Windows/.test(navigator.userAgent) ? "Windows" : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? "Mac" : null;
+document.querySelectorAll(".js-for").forEach((e) => (e.textContent = OS ? " for " + OS : ""));
+document.querySelectorAll(".js-for-es").forEach((e) => (e.textContent = OS ? " para " + OS : ""));
 document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.set)));
 // The NarfSounds coupon copies itself; the hint says so for a moment.
 document.querySelectorAll(".js-copy").forEach((b) => b.addEventListener("click", async () => {
